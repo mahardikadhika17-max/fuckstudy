@@ -1,0 +1,14 @@
+{
+  "name": "Belajar Gaspol",
+  "short_name": "Gaspol",
+  "description": "Target belajar, jadwal ujian, timer fokus, dan pintu cepat ke AI",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff0f8",
+  "theme_color": "#3a4bb5",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

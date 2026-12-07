@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Gaspol</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3a4bb5">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f1fb;--card:#fff;--tx:#1c1b2e;--mut:#5e5d76;--bd:#e3e0f0;--onac:#fff;--ok:#0b7a66;--okx:#d9f3ec;--warn:#9a5b00;--warnx:#fdebc8;--bad:#c0392b;--badx:#fde0db;--ac:#5b4bdb;--ac2:#7a63e8;--acx:#e9e6fc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body[data-tab="ujian"]{--ac:#c2410c;--ac2:#e0662a;--acx:#fde7dc}
+body[data-tab="ai"]{--ac:#b02a7c;--ac2:#dc4f9c;--acx:#fbe3f0}
+body[data-tab="cek"]{--ac:#0b7a66;--ac2:#1fa88a;--acx:#d9f3ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14121f;--card:#1e1b2e;--tx:#ece9fb;--mut:#a4a1c0;--bd:#322e4a;--onac:#14122a;--ok:#4fd1ae;--okx:#12372f;--warn:#f0b24a;--warnx:#3b2e12;--bad:#ff8a7a;--badx:#43201c;--ac:#9d90ff;--ac2:#7a6cf0;--acx:#2a2650}
+body[data-tab="ujian"]{--ac:#ff915f;--ac2:#e0662a;--acx:#44261a}
+body[data-tab="ai"]{--ac:#ff7fbd;--ac2:#dc4f9c;--acx:#42203a}
+body[data-tab="cek"]{--ac:#4fd1ae;--ac2:#1fa88a;--acx:#17382f}}}
+:root[data-theme="dark"]{--bg:#14121f;--card:#1e1b2e;--tx:#ece9fb;--mut:#a4a1c0;--bd:#322e4a;--onac:#14122a;--ok:#4fd1ae;--okx:#12372f;--warn:#f0b24a;--warnx:#3b2e12;--bad:#ff8a7a;--badx:#43201c;--ac:#9d90ff;--ac2:#7a6cf0;--acx:#2a2650}
+body[data-tab="ujian"]{--ac:#ff915f;--ac2:#e0662a;--acx:#44261a}
+body[data-tab="ai"]{--ac:#ff7fbd;--ac2:#dc4f9c;--acx:#42203a}
+body[data-tab="cek"]{--ac:#4fd1ae;--ac2:#1fa88a;--acx:#17382f}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Trebuchet MS","Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;max-width:560px;margin:0 auto;padding:0 14px 110px}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--onac);margin:0 -14px 16px;padding:20px 18px 18px;border-radius:0 0 24px 24px}
+.hi{font-size:1.6rem;font-weight:800;margin:0;line-height:1.2}
+.tip{margin:4px 0 12px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:color-mix(in srgb,var(--onac) 20%,transparent);padding:4px 12px;border-radius:99px;font-size:.8rem;font-weight:700}
+h2{font-size:1.1rem;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.timer{background:linear-gradient(160deg,var(--acx),var(--card))}
+label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+button,a.btn{font:inherit;min-height:46px;border:0;border-radius:12px;padding:10px 14px;background:var(--ac);color:var(--onac);font-weight:700;cursor:pointer;text-decoration:none;text-align:center;display:block;transition:transform .1s,opacity .2s}
+button:active,a.btn:active{transform:scale(.97)}
+button.go{background:linear-gradient(135deg,var(--ac),var(--ac2));font-size:1.05rem;min-height:54px}
+button.ghost,a.btn.ghost{background:var(--acx);color:var(--ac)}
+button.del{background:transparent;color:var(--bad);font-weight:400;font-size:.85rem;flex:0 0 auto;min-width:44px}
+.full{width:100%;margin-top:12px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}
+.item:first-of-type{border-top:0}
+.item.ex{border:0;border-left:5px solid var(--ok);background:var(--okx);border-radius:12px;padding:12px;margin-bottom:8px}
+.item.ex.mid{border-color:var(--warn);background:var(--warnx)}.item.ex.bad{border-color:var(--bad);background:var(--badx)}
+.chk{display:flex;gap:12px;align-items:center}.chk input{width:24px;height:24px;min-height:0;flex:0 0 auto;accent-color:var(--ac)}
+.mut{color:var(--mut);font-size:.85rem;margin:4px 0}
+.done{text-decoration:line-through;color:var(--mut)}
+.big{font-size:3rem;font-weight:800;margin:0;text-align:center;color:var(--ac);font-variant-numeric:tabular-nums}
+.pill{font-size:.78rem;padding:3px 10px;border-radius:99px;background:var(--okx);color:var(--ok);font-weight:700;white-space:nowrap}
+.pill.mid{background:var(--warnx);color:var(--warn)}.pill.bad{background:var(--badx);color:var(--bad)}
+.bar{height:10px;background:var(--acx);border-radius:99px;overflow:hidden;margin:10px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px;transition:width .6s linear}
+.bar.ok>i{background:linear-gradient(90deg,var(--ok),#35c2a0)}
+.empty{color:var(--mut);text-align:center;padding:12px 0}
+.msg,.err{padding:12px;border-radius:12px;font-weight:700;margin:0 0 12px}
+.msg{background:var(--okx);color:var(--ok)}.err{background:var(--badx);color:var(--bad)}
+.adv{background:var(--okx);border-color:transparent}.adv.rest{background:var(--warnx)}
+.adv h2{color:var(--ok)}.adv.rest h2{color:var(--warn)}
+.en{display:flex;gap:8px}.en button{flex:1;background:var(--acx);color:var(--ac);font-size:1.4rem;padding:8px 0}
+.en button[aria-pressed="true"]{background:var(--ac);color:var(--onac);transform:scale(1.08)}
+details.add{margin-top:12px}
+details.add summary{list-style:none;cursor:pointer;background:var(--acx);color:var(--ac);font-weight:700;border-radius:12px;padding:12px;text-align:center;min-height:46px}
+details.add summary::-webkit-details-marker{display:none}
+details.add[open] summary{margin-bottom:4px}
+#toast{display:none;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;background:var(--tx);color:var(--bg);padding:6px 8px 6px 16px;border-radius:12px;justify-content:space-between;align-items:center;gap:12px;z-index:5}
+#toast.on{display:flex}
+#toast button{background:transparent;color:inherit;text-decoration:underline;min-height:44px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+nav button{flex:1;background:transparent;color:var(--mut);margin:0 2px;padding:6px 2px;font-size:.75rem;display:flex;flex-direction:column;align-items:center;gap:0;min-height:54px}
+nav .ic{font-size:1.3rem;line-height:1.3}
+nav button[aria-current="true"]{background:var(--acx);color:var(--ac)}
+.wk{display:flex;gap:8px;align-items:flex-end;height:120px}.wk div{flex:1;text-align:center;font-size:.7rem;color:var(--mut)}.wk span{display:block}.wk i{display:block;background:linear-gradient(180deg,var(--ac2),var(--ac));border-radius:6px 6px 0 0;margin:2px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero"></header>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav>
+  <button data-t="hari" onclick="go('hari')"><span class="ic">⏱️</span>Hari ini</button>
+  <button data-t="ujian" onclick="go('ujian')"><span class="ic">📅</span>Ujian</button>
+  <button data-t="ai" onclick="go('ai')"><span class="ic">💬</span>Tanya AI</button>
+  <button data-t="cek" onclick="go('cek')"><span class="ic">🌤️</span>Check-in</button>
+</nav>
+<script>
+var KEY="belajar-gaspol-v1", DAY=864e5;
+var S={goals:[],exams:[],logs:[],checkin:{},timer:null,askNote:null}, tab="hari", note="", bad="";
+try{var raw=localStorage.getItem(KEY); if(raw){var d=JSON.parse(raw); for(var k in S){if(d[k]!==undefined)S[k]=d[k];}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function v(id){return document.getElementById(id).value;}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+function go(t){tab=t;note="";bad="";render();}
+function daysTo(ds){return Math.round((new Date(ds+"T00:00:00")-new Date(today()+"T00:00:00"))/DAY);}
+function minToday(){return S.logs.filter(function(l){return l.date===today();}).reduce(function(a,l){return a+l.min;},0);}
+function ci(){return S.checkin[today()]||{e:0,h:false};}
+
+/* ---------- toast + urungkan ---------- */
+var lastSnap=null,tt;
+function snap(){lastSnap=JSON.stringify(S);}
+function toast(m,u){var t=document.getElementById("toast");t.innerHTML="<span>"+esc(m)+"</span>"+(u?'<button onclick="undo()">Urungkan</button>':"");t.className="on";clearTimeout(tt);tt=setTimeout(function(){t.className="";},6000);}
+function undo(){if(lastSnap){S=JSON.parse(lastSnap);lastSnap=null;save();render();}document.getElementById("toast").className="";}
+
+/* ---------- target ---------- */
+function addGoal(){
+  var mk=v("g-m").trim(), tp=v("g-t").trim(), mn=Number(v("g-n"))||0;
+  if(!mk){bad="Isi nama mata kuliahnya dulu.";render();return;}
+  S.goals.push({id:uid(),date:today(),mk:mk,tp:tp,min:mn,done:false}); save();render();
+}
+function toggleGoal(id){var g=S.goals.find(function(x){return x.id===id;}); if(g){g.done=!g.done;save();render();}}
+function delGoal(id){snap();S.goals=S.goals.filter(function(x){return x.id!==id;});save();render();toast('Target dihapus',true);}
+
+/* ---------- timer ---------- */
+var wl=null, ac=null;
+function wake(){try{if(navigator.wakeLock&&S.timer&&!wl){navigator.wakeLock.request("screen").then(function(l){wl=l;l.addEventListener("release",function(){wl=null;});}).catch(function(){});}}catch(e){}}
+function unwake(){try{if(wl){wl.release();wl=null;}}catch(e){}}
+function beep(n){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();var t=ac.currentTime;for(var i=0;i<n;i++){var o=ac.createOscillator(),g=ac.createGain(),at=t+i*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,at);g.gain.exponentialRampToValueAtTime(.001,at+.25);o.start(at);o.stop(at+.3);}}catch(e){}}
+function startTimer(m,k){beep(0);S.timer={end:Date.now()+m*60000,min:m,kind:k||"fokus"};save();wake();render();}
+function stopTimer(){S.timer=null;unwake();save();render();}
+function tick(){
+  if(!S.timer)return;
+  var rem=S.timer.end-Date.now();
+  if(rem<=0){
+    var t=S.timer;
+    if(t.kind==="jeda"){S.timer=null;unwake();save();beep(2);note="Jeda selesai. Siap sesi berikutnya?";}
+    else{
+      var id=uid(); S.logs.push({id:id,date:today(),min:t.min,note:""}); S.askNote=id;
+      S.timer={end:t.end+5*60000,min:5,kind:"jeda"}; save(); beep(3);
+      note="Sesi "+t.min+" menit selesai. Jeda 5 menit dimulai otomatis.";
+    }
+    try{if(navigator.vibrate)navigator.vibrate([300,150,300]);}catch(e){}
+    render();return;
+  }
+  var el=document.getElementById("tm"),tb=document.getElementById("tb");
+  if(tb)tb.style.width=Math.min(100,(1-rem/(S.timer.min*60000))*100)+"%";
+  if(el){var s=Math.ceil(rem/1000);el.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+}
+setInterval(tick,1000);
+document.addEventListener("visibilitychange",function(){tick();if(!document.hidden)wake();});
+
+/* ---------- catatan, streak, urutan target ---------- */
+function saveNote(){var l=S.logs.find(function(x){return x.id===S.askNote;});if(l)l.note=v("n-t").trim();S.askNote=null;save();render();}
+function skipNote(){S.askNote=null;save();render();}
+function dstr(o){var d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dayMin(ds){return S.logs.filter(function(l){return l.date===ds;}).reduce(function(a,l){return a+l.min;},0);}
+function streak(){var o=dayMin(dstr(0))>0?0:1,n=0;while(n<400&&dayMin(dstr(o+n))>0)n++;return n;}
+function examFor(g){var k=g.mk.toLowerCase(),r=null;upcoming().forEach(function(x){var n=x.name.toLowerCase();if(!r&&(n.indexOf(k)>-1||k.indexOf(n)>-1))r=x;});return r;}
+function todayGoals(){
+  return S.goals.filter(function(g){return g.date===today();}).map(function(g){return {g:g,x:examFor(g)};}).sort(function(a,b){
+    if(a.g.done!==b.g.done)return a.g.done?1:-1;
+    return (a.x?daysTo(a.x.date):999)-(b.x?daysTo(b.x.date):999);});
+}
+function vWeek(){
+  var days=[],mx=30;
+  for(var i=6;i>=0;i--){var ds=dstr(i),m=dayMin(ds);days.push({m:m,l:["Min","Sen","Sel","Rab","Kam","Jum","Sab"][new Date(ds+"T00:00:00").getDay()]});if(m>mx)mx=m;}
+  var tot=days.reduce(function(a,x){return a+x.m;},0);
+  var h='<div class="card"><h2>7 hari terakhir</h2><div class="wk" role="img" aria-label="Grafik menit belajar 7 hari terakhir">';
+  days.forEach(function(x,j){h+='<div><span>'+(x.m||"")+'</span><i style="height:'+Math.max(3,Math.round(x.m/mx*80))+'px'+(j===6?'':';opacity:.6')+'"></i><span>'+x.l+'</span></div>';});
+  return h+'</div><p class="mut">Total '+tot+' menit. Beruntun: '+streak()+' hari.</p></div>';
+}
+function vNotes(){
+  var ns=S.logs.filter(function(l){return l.note;}).slice(-5).reverse();
+  var h='<div class="card"><h2>Catatan belajar</h2>';
+  if(!ns.length)h+='<div class="empty">Setelah sesi fokus selesai, tulis satu kalimat tentang apa yang kamu pahami.</div>';
+  ns.forEach(function(l){h+='<div class="item"><div>'+esc(l.note)+'<div class="mut">'+esc(l.date)+' - '+l.min+' menit</div></div></div>';});
+  return h+'</div>';
+}
+
+/* ---------- ujian ---------- */
+function addExam(){
+  var n=v("x-n").trim(), d=v("x-d");
+  if(!n||!d){bad="Isi nama dan tanggalnya.";render();return;}
+  S.exams.push({id:uid(),name:n,type:v("x-t"),date:d}); save();render();
+}
+function delExam(id){snap();S.exams=S.exams.filter(function(x){return x.id!==id;});save();render();toast('Jadwal dihapus',true);}
+function upcoming(){return S.exams.filter(function(x){return daysTo(x.date)>=0;}).sort(function(a,b){return a.date<b.date?-1:1;});}
+function lbl(d){return d===0?"Hari ini":d===1?"Besok":"H-"+d;}
+
+/* ---------- tanya AI ---------- */
+var MODE={
+  nol:"Jelaskan dari nol seperti ke pemula, step-by-step, pakai analogi dan contoh nyata.",
+  soal:"Berikan 5 soal latihan bertahap (mudah ke sulit) beserta pembahasan lengkap.",
+  uji:"Uji pemahamanku: tanya satu pertanyaan per giliran, tunggu jawabanku, lalu koreksi.",
+  ringkas:"Ringkas jadi poin-poin inti yang mudah dihafal, lalu beri 3 kesalahan umum."
+};
+function bp(){
+  var t=v("a-t").trim()||"(isi topik dulu)", ex=v("a-x");
+  var p="Aku mahasiswa Teknik Industri semester awal. Topik: "+t+"."+(ex?" Konteks: "+ex+".":"")+" "+MODE[v("a-m")]+" Pakai bahasa santai tapi tetap serius.";
+  document.getElementById("a-p").value=p;
+}
+function copyP(){
+  var ta=document.getElementById("a-p"); ta.select();
+  var ok=function(){document.getElementById("cp").textContent="Tersalin. Sekarang buka salah satu AI di bawah dan tempel.";};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,function(){document.execCommand("copy");ok();});}
+  else{document.execCommand("copy");ok();}
+}
+
+/* ---------- check-in ---------- */
+function setE(n){var c=ci();c.e=n;S.checkin[today()]=c;save();render();}
+function setH(){var c=ci();c.h=document.getElementById("c-h").checked;S.checkin[today()]=c;save();render();}
+function advice(){
+  var c=ci(), m=minToday(), up=upcoming()[0], near=up&&daysTo(up.date)<=2;
+  if(!c.e)return {rest:false,t:"Isi tingkat energimu dulu, nanti kusarankan langkah berikutnya."};
+  if(c.e<=2||(c.h&&m>=60))return {rest:true,t:"Istirahat dulu. Tidur cukup hari ini membuat besok belajar lebih efektif daripada memaksa sekarang."};
+  if(m>=240)return {rest:true,t:"Kamu sudah belajar "+m+" menit hari ini. Itu banyak. Berhenti, makan, dan istirahat."};
+  if(near)return {rest:false,t:"Ada "+up.type.toLowerCase()+" "+up.name+" "+lbl(daysTo(up.date)).toLowerCase()+". Satu sesi 25 menit untuk review, lalu tidur lebih awal."};
+  if(m<30)return {rest:false,t:"Tenagamu masih ada dan baru "+m+" menit belajar. Mulai satu sesi 10 menit saja sekarang."};
+  return {rest:false,t:"Ritmemu bagus ("+m+" menit). Satu sesi lagi kalau masih kuat, kalau tidak cukup sampai di sini."};
+}
+function exportData(){
+  var b=new Blob([JSON.stringify(S)],{type:"application/json"}), a=document.createElement("a");
+  a.href=URL.createObjectURL(b); a.download="belajar-gaspol-"+today()+".json"; document.body.appendChild(a); a.click(); a.remove();
+}
+function importData(inp){
+  var f=inp.files[0]; if(!f)return; var r=new FileReader();
+  r.onload=function(){try{var d=JSON.parse(r.result); if(!Array.isArray(d.goals)||!Array.isArray(d.exams))throw 0; S=d; save(); note="Data berhasil dipulihkan.";}catch(e){bad="File backup tidak valid.";} render();};
+  r.readAsText(f);
+}
+
+/* ---------- tampilan ---------- */
+function flash(){var h=""; if(note)h+='<p class="msg">'+esc(note)+'</p>'; if(bad)h+='<p class="err">'+esc(bad)+'</p>'; note="";bad="";return h;}
+
+function vHari(){
+  var gx=todayGoals(), gs=gx.map(function(o){return o.g;}), xm={}, h=flash();
+  gx.forEach(function(o){xm[o.g.id]=o.x;});
+  var dn=gs.filter(function(g){return g.done;}).length;
+  if(S.askNote){h+='<section class="card"><h2>Tadi kamu paham apa?</h2><p class="mut">Satu kalimat dengan kata-katamu sendiri. Menulis ulang melatih ingatan.</p><input id="n-t" type="text" aria-label="Catatan sesi" placeholder="mis. Integral parsial itu ..."><div class="row" style="margin-top:12px"><button onclick="saveNote()">Simpan</button><button class="ghost" onclick="skipNote()">Lewati</button></div></section>';}
+  if(S.timer){
+    h+='<section class="card timer"><h2>'+(S.timer.kind==="jeda"?"Jeda sejenak":"Sesi fokus berjalan")+'</h2><p class="big" id="tm">--:--</p><div class="bar"><i id="tb" style="width:0"></i></div><p class="mut" style="text-align:center">'+(S.timer.kind==="jeda"?"Berdiri, minum, regangkan badan. Jangan buka TikTok.":"Tinggal selesaikan sesi ini. TikTok bisa menunggu.")+'</p><button class="ghost full" onclick="stopTimer()">'+(S.timer.kind==="jeda"?"Lewati jeda":"Batalkan sesi")+'</button></section>';
+  }else{
+    h+='<section class="card"><h2>Mulai sesi fokus</h2><button class="go full" style="margin-top:0" onclick="startTimer(10)">▶ Mulai 10 menit saja</button><div class="row" style="margin-top:8px"><button class="ghost" onclick="startTimer(25)">25 menit</button><button class="ghost" onclick="startTimer(45)">45 menit</button></div></section>';
+  }
+  h+='<section class="card"><h2>Target hari ini</h2>';
+  if(gs.length)h+='<div class="bar ok"><i style="width:'+Math.round(dn/gs.length*100)+'%"></i></div><p class="mut">'+dn+' dari '+gs.length+' target selesai</p>';
+  else h+='<div class="empty">Belum ada target. Tulis satu yang kecil dulu.</div>';
+  gs.forEach(function(g){
+    h+='<div class="item"><label class="chk" style="margin:0;color:var(--tx);font-size:1rem"><input type="checkbox" '+(g.done?'checked':'')+' onchange="toggleGoal(\''+g.id+'\')"><span class="'+(g.done?'done':'')+'"><b>'+esc(g.mk)+'</b>'+(g.tp?' - '+esc(g.tp):'')+(xm[g.id]&&!g.done?' <span class="pill '+(daysTo(xm[g.id].date)<=2?'bad':'mid')+'">'+esc(xm[g.id].type)+' '+lbl(daysTo(xm[g.id].date))+'</span>':'')+(g.min?'<br><span class="mut">'+g.min+' menit</span>':'')+'</span></label><button class="del" onclick="delGoal(\''+g.id+'\')">hapus</button></div>';
+  });
+  h+='<details class="add"'+(gs.length?'':' open')+'><summary>+ Tambah target</summary><label for="g-m">Mata kuliah</label><input id="g-m" type="text" placeholder="mis. Pengantar Teknik Industri">';
+  h+='<div class="row"><div><label for="g-t">Topik</label><input id="g-t" type="text" placeholder="mis. Bab 3"></div><div><label for="g-n">Menit</label><input id="g-n" type="number" inputmode="numeric" min="0" value="30"></div></div>';
+  return h+'<button class="full" onclick="addGoal()">Simpan target</button></details></section>';
+}
+
+function vUjian(){
+  var up=upcoming(), h=flash()+'<section class="card"><h2>Yang akan datang</h2>';
+  if(!up.length)h+='<div class="empty">Belum ada jadwal. Tambahkan supaya tidak kaget.</div>';
+  up.forEach(function(x){
+    var d=daysTo(x.date), c=d<=2?"bad":d<=7?"mid":"ok";
+    h+='<div class="item ex '+c+'"><div><b>'+esc(x.name)+'</b> <span class="mut">'+esc(x.type)+'</span><div class="mut">'+esc(x.date)+'</div></div><div class="row" style="flex:0 0 auto"><span class="pill '+c+'">'+lbl(d)+'</span><button class="del" onclick="delExam(\''+x.id+'\')">hapus</button></div></div>';
+  });
+  h+='<details class="add"'+(up.length?'':' open')+'><summary>+ Tambah jadwal</summary><label for="x-n">Nama (mata kuliah)</label><input id="x-n" type="text" placeholder="mis. Kalkulus">';
+  h+='<div class="row"><div><label for="x-t">Jenis</label><select id="x-t"><option>Ujian</option><option>Kuis</option><option>Pretest</option><option>Posttest</option><option>Tugas</option></select></div><div><label for="x-d">Tanggal</label><input id="x-d" type="date" value="'+today()+'"></div></div>';
+  return h+'<button class="full" onclick="addExam()">Simpan jadwal</button></details></section>';
+}
+
+function vAI(){
+  var g=S.goals.filter(function(x){return x.date===today()&&!x.done;})[0], up=upcoming()[0];
+  var tp=g?(g.mk+(g.tp?" - "+g.tp:"")):"", ex=up?(up.type+" "+up.name+" "+lbl(daysTo(up.date)).toLowerCase()):"";
+  var h='<div class="card"><h2>1. Siapkan pertanyaan</h2><label for="a-t">Topik</label><input id="a-t" type="text" value="'+esc(tp)+'" oninput="bp()" placeholder="mis. Integral parsial">';
+  h+='<label for="a-x">Konteks (opsional)</label><input id="a-x" type="text" value="'+esc(ex)+'" oninput="bp()">';
+  h+='<label for="a-m">Mau diapakan?</label><select id="a-m" onchange="bp()"><option value="nol">Jelaskan dari nol</option><option value="soal">Soal latihan + pembahasan</option><option value="uji">Uji aku satu per satu</option><option value="ringkas">Ringkas jadi poin</option></select>';
+  h+='<label for="a-p">Prompt siap pakai</label><textarea id="a-p" readonly></textarea>';
+  h+='<button class="full" onclick="copyP()">Salin prompt</button><p class="mut" id="cp"></p></div>';
+  h+='<div class="card"><h2>2. Buka AI, lalu tempel</h2><div class="row"><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>';
+  return h+'<p class="mut">Salin dulu, buka AI-nya, lalu tempel. Situs AI tidak bisa ditanam di dalam app ini.</p></div>';
+}
+
+function vCek(){
+  var c=ci(), a=advice();
+  var h='<div class="card">'+flash()+'<h2>Check-in hari ini</h2><p class="mut">Energimu sekarang (1 habis, 5 penuh)</p><div class="en">';
+  var F=["😴","😕","😐","🙂","⚡"];for(var i=1;i<=5;i++)h+='<button aria-pressed="'+(c.e===i)+'" aria-label="Energi '+i+' dari 5" onclick="setE('+i+')">'+F[i-1]+'</button>';
+  h+='</div><label class="chk" style="margin-top:12px;color:var(--tx);font-size:.95rem"><input id="c-h" type="checkbox" '+(c.h?'checked':'')+' onchange="setH()"> Hari ini sibuk dengan kegiatan lain</label></div>';
+  h+='<div class="card adv'+(a.rest?' rest':'')+'"><h2>'+(a.rest?'Saran: istirahat':'Saran')+'</h2><p style="margin:0">'+esc(a.t)+'</p></div>';
+  h+=vWeek()+vNotes();
+  h+='<div class="card"><h2>Backup data</h2><p class="mut">Simpan ke file supaya aman kalau cache terhapus atau ganti HP.</p><button class="full" onclick="exportData()">Unduh backup</button>';
+  h+='<label for="imp">Pulihkan dari file backup</label><input id="imp" type="file" accept=".json,application/json" onchange="importData(this)"></div>';
+  return h;
+}
+
+function hero(){
+  var hr=new Date().getHours(), g=hr<11?"Selamat pagi":hr<15?"Selamat siang":hr<18?"Selamat sore":"Selamat malam";
+  var gs=S.goals.filter(function(x){return x.date===today();}), dn=gs.filter(function(x){return x.done;}).length, up=upcoming()[0];
+  var tip=hr>=19?"Malam begini godaan scroll paling kuat. Mulai 10 menit saja.":"Mulai 10 menit dulu, sisanya menyusul.";
+  var h='<h1 class="hi">'+g+'</h1><p class="tip">'+tip+'</p><div class="chips"><span class="chip">⏱️ '+minToday()+' menit</span><span class="chip">🎯 '+dn+'/'+gs.length+' target</span>';
+  if(up)h+='<span class="chip">📅 '+esc(up.name)+' '+lbl(daysTo(up.date))+'</span>';
+  var st=streak(); if(st>0)h+='<span class="chip">🔥 '+st+' hari beruntun</span>';
+  document.getElementById("hero").innerHTML=h+'</div>';
+}
+function render(){
+  var m={hari:vHari,ujian:vUjian,ai:vAI,cek:vCek};
+  document.body.dataset.tab=tab; hero();
+  document.getElementById("app").innerHTML=m[tab]();
+  document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.t===tab?"true":"false");});
+  if(tab==="ai")bp();
+  tick();
+}
+render();wake();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+</body>
+</html>
